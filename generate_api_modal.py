@@ -129,9 +129,10 @@ class FluxGenerator:
             print("Aucun LoRA Anti-Blur détecté (optionnel).")
             self.has_antiblur = False
 
-        # VAE slicing/tiling pour économiser la VRAM
-        self.pipe_txt2img.vae.enable_slicing()
-        self.pipe_txt2img.vae.enable_tiling()
+        # ⚡ Bolt Optimization: Disabled VAE slicing/tiling
+        # Since we use an A100 (40GB VRAM), we don't need these memory-saving
+        # techniques. Disabling them removes sequential processing overhead
+        # and speeds up the VAE decoding step.
 
         # Pas besoin d'offload sur A100 (40 Go), on charge tout en VRAM pour une vitesse maximale
         self.pipe_txt2img.to("cuda")
