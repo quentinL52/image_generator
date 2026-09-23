@@ -130,8 +130,9 @@ class FluxGenerator:
             self.has_antiblur = False
 
         # VAE slicing/tiling pour économiser la VRAM
-        self.pipe_txt2img.vae.enable_slicing()
-        self.pipe_txt2img.vae.enable_tiling()
+        # ⚡ Bolt Optimization: Disabled slicing/tiling for faster generation since A100 has 40GB+ VRAM
+        # self.pipe_txt2img.vae.enable_slicing()
+        # self.pipe_txt2img.vae.enable_tiling()
 
         # Pas besoin d'offload sur A100 (40 Go), on charge tout en VRAM pour une vitesse maximale
         self.pipe_txt2img.to("cuda")
