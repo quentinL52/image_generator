@@ -1,0 +1,3 @@
+## 2024-05-24 - VAE Slicing/Tiling on High-VRAM GPUs
+**Learning:** VAE slicing and tiling are used to save VRAM by processing images in smaller chunks, but this sequential processing adds overhead. On high-VRAM GPUs like A100s (40GB+), we have enough memory to process the entire image at once, so enabling slicing and tiling actually slows down the decoding step unnecessarily.
+**Action:** Always disable VAE slicing and tiling (`disable_slicing()`, `disable_tiling()`) when deploying Flux models (or similar stable diffusion models) on A100 or other high-VRAM instances in Modal to maximize generation speed.
